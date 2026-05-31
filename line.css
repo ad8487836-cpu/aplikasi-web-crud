@@ -1,0 +1,301 @@
+/* ==========================================
+   1. RESET & GLOBAL STYLES
+   ========================================== */
+
+/* Menghapus margin/padding bawaan browser dan memastikan 
+   perhitungan lebar/tinggi elemen menyertakan border & padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Mengatur font utama dan warna latar belakang default halaman */
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+}
+
+/* ==========================================
+   2. LAYOUT & CONTAINER
+   ========================================== */
+
+/* Membuat pembungkus utama berada tepat di tengah-tengah 
+   layar menggunakan Flexbox dengan tinggi penuh (100vh) */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* ==========================================
+   3. LOGIN BOX DEFAULTS (Gaya Dasar)
+   ========================================== */
+
+/* Mengatur tampilan dasar kotak login seperti ukuran, 
+   jarak dalam (padding), lengkungan sudut, dan bayangan */
+.login {
+    background: white;
+    padding: 30px;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Mengatur jarak bawah judul dan membuat huruf pertamanya kapital */
+.login h2 {
+    margin-bottom: 20px;
+    text-transform: capitalize;
+}
+
+/* Mengatur ukuran penuh dan desain dasar untuk semua kotak input */
+.login input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc6f;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* Desain dasar tombol login termasuk warna, teks, dan efek kursor */
+.login button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: rgb(227, 60, 155);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Mengubah warna tombol menjadi lebih gelap saat diarahkan oleh mouse */
+.login button:hover {
+    background: darkblue;
+}
+
+/* ==========================================
+   4. ANIMATIONS & INTERACTIONS
+   ========================================== */
+
+/* Memasang animasi bernama 'muncul' pada kotak login selama 0.8 detik */
+.login {
+    animation: muncul 0.8s ease;
+}
+
+/* Detail gerakan animasi: memudar dari transparan (opacity 0) 
+   dan bergerak sedikit dari atas ke bawah (translateY) */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efek visual (perubahan warna border dan bayangan biru) 
+   saat pengguna mengklik/mengetik di dalam kotak input */
+.login input:focus {
+    border-color: blue;
+    box-shadow: 0 0 5px rgba(0, 0, 255, 0.5);
+}
+
+/* Efek mengecil sedikit pada tombol saat ditekan/diklik (efek membal) */
+.login button:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================
+   5. OPTIONS & LINKS (Opsi Tambahan)
+   ========================================== */
+
+/* Mengatur tata letak sejajar menyamping untuk opsi (seperti 'Lupa Password') */
+.opsi {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Menghapus garis bawah default pada tautan/link di bagian opsi */
+.opsi a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Memberikan garis bawah saat tautan di bagian opsi disorot mouse */
+.opsi a:hover {
+    text-decoration: underline;
+}
+
+/* Mengatur jarak atas dan ukuran font untuk area registrasi */
+.register {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Mendesain teks tautan pendaftaran menjadi tebal dan berwarna putih */
+.register a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Memberikan garis bawah saat tautan registrasi disorot mouse */
+.register a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   6. INPUT BOX WITH ICONS
+   ========================================== */
+
+/* Mempersiapkan kontainer input agar ikon di dalamnya 
+   bisa diatur posisinya secara absolut */
+.input-box {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+/* Mengatur posisi ikon agar tepat berada di dalam sisi kiri kotak input */
+.input-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(255, 255, 255);
+}
+
+/* Memberikan ruang kosong di sisi kiri input agar teks ketikan tidak menabrak ikon */
+.input-box input {
+    padding-left: 45px;
+}
+
+/* ==========================================
+   7. MODERN GLASSMORPHISM OVERRIDES
+   ========================================== */
+
+/* Menimpa bayangan kotak login sebelumnya dengan bayangan putih lembut ganda */
+.login {
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.2),
+        0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+/* Membuat kotak login sedikit terangkat ke atas dengan transisi halus saat disorot */
+.login:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+/* Menimpa background default dengan warna gradasi biru 
+   dan menyembunyikan scrollbar halaman */
+body {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    overflow: hidden;
+}
+
+/* Mengubah kotak login menjadi transparan, memberikan efek blur di belakangnya 
+   (glassmorphism), menambahkan border tipis, dan mengubah warna teks jadi putih */
+.login {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Membuat elemen dekorasi lingkaran abstrak di sudut kiri atas kotak login */
+.login::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -50px;
+    left: -50px;
+}
+
+/* Membuat elemen dekorasi lingkaran abstrak di sudut kanan bawah kotak login */
+.login::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    bottom: -40px;
+    right: -40px;
+}
+
+/* Mengubah kotak input menjadi semi-transparan putih dan tanpa border bawaan */
+.login input {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+}
+
+/* Mengubah warna teks petunjuk (placeholder) di dalam input menjadi putih pudar */
+.login input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Menyesuaikan tombol agar selaras dengan tema glassmorphism (semi-transparan & ber-border) */
+.login button {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+}
+
+/* Efek saat tombol disorot: membuat background sedikit lebih terang 
+   dan memberi jarak antar huruf teks tombol agar terlihat dinamis */
+.login button:hover {
+    background: rgba(255, 255, 255, 0.35);
+    letter-spacing: 1px;
+}
+
+/* Membuat dekorasi lingkaran besar di latar belakang halaman (sudut kiri atas) */
+body::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+}
+
+/* Membuat dekorasi lingkaran besar di latar belakang halaman (sudut kanan bawah) */
+body::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    bottom: -80px;
+    right: -80px;
+}
+/* === TEMA KHUSUS HALAMAN REGISTER === */
+/* Jika body memiliki class 'register-page', ubah warna gradasinya */
+body.register-page {
+    background: linear-gradient(135deg, #da22ff, #9733ee) !important;
+}
+
+/* Mengubah warna tombol khusus di halaman register */
+body.register-page .login button {
+    background: rgba(218, 34, 255, 0.3) !important;
+    border-color: rgba(218, 34, 255, 0.4) !important;
+}
+
+body.register-page .login button:hover {
+    background: rgba(218, 34, 255, 0.5) !important;
+}

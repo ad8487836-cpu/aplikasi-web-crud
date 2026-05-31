@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="line.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Sign Up - Register</title>
+</head>
+
+<body class="register-page">
+    <div class="container">
+
+        <div class="login">
+
+            <h2>Sign Up</h2>
+            <div id="error-message" style="color: #ff4d4d; margin-bottom: 15px; font-size: 14px; display: none;"></div>
+            <form id="registerform" action="#">
+                
+                <div class="input-box">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regUsername" placeholder="Create Username" required>
+                </div>
+
+                <div class="input-box" style="position: relative; display: flex; align-items: center;">
+                    <i class="fas fa-lock" style="position: absolute; left: 15px;"></i>
+    
+                    <input type="password" id="regPassword" placeholder="Create Password" required style="width: 100%; padding: 10px 45px 10px 40px; box-sizing: border-box;">
+    
+                    <i class="fa-solid fa-eye" id="toggleRegPassword" style="position: absolute; right: 15px; cursor: pointer; color: white; z-index: 10;"></i>
+                </div>
+
+                <button type="submit">Register</button>
+
+                <div class="register">
+                    <p>Already have an account? <a href="line.html">Login</a></p>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <script src="register.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="line.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 1. CONTAINER UTAMA -->
+    <!-- Berfungsi sebagai pembungkus agar kotak login berada tepat di tengah layar -->
+    <div class="container">
+
+        <!-- 2. KOTAK LOGIN (GLASSMORPHISM) -->
+        <!-- Area utama tempat seluruh elemen login berada -->
+        <div class="login">
+
+            <h2>Sign In</h2>
+            <div id="error-message" style="color: #ff4d4d; margin-bottom: 15px; font-size: 14px; display: none;"></div>
+            <form id="loginform" action="#">
+                <!-- 3. INPUT BOX DENGAN IKON -->
+                <!-- Menggunakan posisi relatif agar ikon bisa diletakkan di dalam kotak -->
+                <div class="input-box">
+                    <i class="fas fa-user"></i> <!-- Ikon Pengguna -->
+                    <input type="text" id="Username" placeholder="Username" required>
+                </div>
+
+                <div class="input-box" style="position: relative; display: flex; align-items: center;">
+                    <i class="fas fa-lock" style="position: absolute; left: 15px;"></i>
+    
+                    <input type="password" id="password" placeholder="Password" style="width: 100%; padding: 10px 45px 10px 40px; box-sizing: border-box;">
+    
+                    <i class="fa-solid fa-eye" id="togglePassword" style="position: absolute; right: 15px; cursor: pointer; color: white; z-index: 10;"></i>
+                </div>
+
+                <!-- 4. OPSI TAMBAHAN -->
+                <!-- Mengatur layout menyamping untuk Remember Me dan Lupa Password -->
+                <div class="opsi">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <!-- 5. TOMBOL UTAMA -->
+                <button type="submit">Login</button>
+
+                <!-- 6. AREA REGISTRASI -->
+                <div class="register">
+                    <p>Don't have an account? <a href="register.html">Register</a></p>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <script src="line.js"></script>
+</body>
+
+</html>

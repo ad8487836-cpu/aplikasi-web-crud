@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* === SIDEBAR STYLES === */
+.sidebar {
+    width: 260px;
+    background: #1e293b;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.menu a {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.menu a:hover, .menu a.active {
+    background: #334155;
+    color: white;
+}
+
+.sidebar-footer button {
+    width: 100%;
+    padding: 12px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* === MAIN CONTENT STYLES === */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+}
+
+.top-header {
+    background: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.greeting span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.user-profile i {
+    font-size: 32px;
+    color: #64748b;
+}
+
+/* === UPDATE GAYA DESAIN KARTU (CARDS) === */
+.content-body {
+    padding: 40px;
+    display: grid;
+    /* Kita kunci menjadi 3 kolom sama rata agar ukurannya langsung melebar luas */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Jarak antar kartu kita perlebar */
+}
+
+.card {
+    background: white;
+    padding: 35px 30px; /* Ruang dalam dipertebal (atas-bawah 35px, kiri-kanan 30px) */
+    border-radius: 16px; /* Lengkungan sudut lebih modern */
+    border: 1px solid #e2e8f0;
+    /* Bayangan kita buat lebih lembut dan premium */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+/* Efek interaktif: kartu agak membal naik saat disentuh mouse */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: #3b82f6; /* Garis tepi berubah biru tipis saat di-hover */
+}
+
+.card i {
+    font-size: 36px; /* Ukuran ikon kita perbesar */
+    color: #3b82f6;
+    margin-bottom: 20px;
+}
+
+.card h4 {
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 26px; /* Ukuran angka/teks utama kita perbesar */
+    font-weight: 700;
+    color: #1e293b;
+}
+/* === STYLES TAMBAHAN UNTUK TABEL === */
+#tabelPengguna tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: 0.2s ease;
+}
+
+#tabelPengguna tr:hover {
+    background: #f1f5f9;
+}
+
+#tabelPengguna td {
+    padding: 14px 12px;
+    color: #334155;
+    font-size: 15px;
+}
